@@ -7,5 +7,5 @@
   "keywords" : [ "alibabacloud", "aliyun", "device-mate", "industrial" ],
   "license" : "Apache-2.0",
   "name" : "alibabacloud-device-mate",
-  "version" : "1.0.7"
+  "version" : "1.0.8"
 }

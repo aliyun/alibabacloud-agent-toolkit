@@ -48,6 +48,6 @@
     "keywords" : [ "alibabacloud", "aliyun", "device-mate", "industrial" ],
     "name" : "alibabacloud-device-mate",
     "source" : "./plugins/alibabacloud-device-mate",
-    "version" : "1.0.7"
+    "version" : "1.0.8"
   } ]
 }
