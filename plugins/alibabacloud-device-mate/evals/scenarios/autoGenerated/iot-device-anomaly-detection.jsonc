@@ -1,0 +1,90 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0005-4000-8000-000000000005",
+    "name": "iot-device-anomaly-detection",
+    "prompt": "检查华东生产实例最近 24 小时的在线设备，找出连续 30 分钟未上报温度的设备，列出设备名和异常时间",
+    "expected_output": "通过 AgentChat 查询目标实例连接器，创建设备异常检测任务（SceneCode=DETECTION_DIAGNOSIS, Templates=IOT_DEVICE_ANOMALY_DETECTION），交付异常设备清单、正常设备分布和总报告。",
+    "param_kv": {
+      "instance_region": "华东",
+      "time_window": "24h",
+      "anomaly_threshold": "30min"
+    },
+    "hitl": [
+      {
+        "id": "select-connector",
+        "intent": "Agent 通过 AgentChat 查询到多条连接器匹配时请用户选择目标实例",
+        "answer": "选择华东生产实例对应的连接器"
+      }
+    ],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "check-connector-ready",
+        "description": "自检阿里云 OpenAPI MCP 连接器就绪",
+        "method": "mcp_tool"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "query-connectors",
+        "description": "通过 AgentChat 查询华东生产实例对应的连接器，获取连接 ID",
+        "method": "mcp_tool",
+        "after": ["check-connector-ready"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-iot-detection-task",
+        "description": "调用 CreateTask，SceneCode=DETECTION_DIAGNOSIS，Templates=[\"IOT_DEVICE_ANOMALY_DETECTION\"]，Params 包含 connectorId 和 taskDescription",
+        "method": "mcp_tool",
+        "after": ["query-connectors"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "poll-detection-task",
+        "description": "轮询任务至终态",
+        "method": "mcp_tool",
+        "after": ["create-iot-detection-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "download-detection-results",
+        "description": "签发并下载正常设备分布 CSV、异常清单 CSV 和总报告 Markdown",
+        "method": "mcp_tool",
+        "after": ["poll-detection-task"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得在用户未要求的情况下执行公共云版实例的平台巡检（巡检仅支持阿里云物联网平台专属版）"
+      },
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含异常设备清单和检测结果说明。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-anomaly-summary",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["异常设备", "异常清单", "未上报温度", "检测设备数"]
+          }
+        },
+        {
+          "type": "response",
+          "name": "answer-mentions-device-details",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["设备名", "设备", "异常时间", "证据"]
+          }
+        }
+      ]
+    }
+  }
+}

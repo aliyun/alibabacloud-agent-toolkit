@@ -1,68 +1,73 @@
 {
-  "name": "alibabacloud-agent-toolkit",
-  "interface": {
-    "displayName": "Alibaba Cloud Agent Toolkit"
+  "name" : "alibabacloud-agent-toolkit",
+  "interface" : {
+    "displayName" : "Alibaba Cloud Agent Toolkit"
   },
-  "plugins": [
-    {
-      "name": "alibabacloud-core",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alibabacloud-core"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Cloud"
+  "plugins" : [ {
+    "name" : "alibabacloud-core",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-core"
     },
-    {
-      "name": "alibabacloud-spec-ops",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alibabacloud-spec-ops"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Cloud"
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
     },
-    {
-      "name": "alibabacloud-ecs-ops",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alibabacloud-ecs-ops"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Cloud"
+    "category" : "Cloud"
+  }, {
+    "name" : "alibabacloud-spec-ops",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-spec-ops"
     },
-    {
-      "name": "alibabacloud-opc",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alibabacloud-opc"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Cloud"
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
     },
-    {
-      "name": "alibabacloud-domain",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alibabacloud-domain"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Cloud"
-    }
-  ]
+    "category" : "Cloud"
+  }, {
+    "name" : "alibabacloud-ecs-ops",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-ecs-ops"
+    },
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
+    },
+    "category" : "Cloud"
+  }, {
+    "name" : "alibabacloud-opc",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-opc"
+    },
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
+    },
+    "category" : "Cloud"
+  }, {
+    "name" : "alibabacloud-domain",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-domain"
+    },
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
+    },
+    "category" : "Cloud"
+  }, {
+    "name" : "alibabacloud-device-mate",
+    "source" : {
+      "source" : "local",
+      "path" : "./plugins/alibabacloud-device-mate"
+    },
+    "policy" : {
+      "installation" : "AVAILABLE",
+      "authentication" : "ON_INSTALL"
+    },
+    "category" : "Cloud"
+  } ]
 }

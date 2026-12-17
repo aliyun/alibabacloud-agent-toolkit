@@ -1,80 +1,53 @@
 {
-  "metadata": {
-    "description": "A plugin marketplace hosting installable agent plugins for Alibaba Cloud.",
-    "version": "1.0.0"
+  "metadata" : {
+    "description" : "A plugin marketplace hosting installable agent plugins for Alibaba Cloud.",
+    "version" : "1.0.0"
   },
-  "name": "alibabacloud-agent-toolkit",
-  "owner": {
-    "name": "Alibaba Cloud"
+  "name" : "alibabacloud-agent-toolkit",
+  "owner" : {
+    "name" : "Alibaba Cloud"
   },
-  "plugins": [
-    {
-      "category": "cloud",
-      "description": "Core Alibaba Cloud plugin for OpenAPI SDK code generation through a constrained MCP server.",
-      "keywords": [
-        "alibabacloud",
-        "aliyun"
-      ],
-      "name": "alibabacloud-core",
-      "source": "./plugins/alibabacloud-core",
-      "version": "1.0.41"
-    },
-    {
-      "category": "cloud",
-      "description": "Alibaba Cloud AI Ops Plugin - Infrastructure operations workflow with intelligent planning, validation, and execution powered by MCP tooling.",
-      "keywords": [
-        "alibabacloud",
-        "aliyun",
-        "cloud",
-        "infrastructure",
-        "terraform",
-        "iac",
-        "ops",
-        "devops"
-      ],
-      "name": "alibabacloud-spec-ops",
-      "source": "./plugins/alibabacloud-spec-ops",
-      "version": "0.1.12"
-    },
-    {
-      "category": "cloud",
-      "description": "Alibaba Cloud ECS 全生命周期运维管理插件，覆盖实例管理、诊断排障、磁盘快照、安全组网络及场景化运维，集成操作前成本评估能力",
-      "keywords": [
-        "alibabacloud",
-        "aliyun",
-        "ecs",
-        "ops"
-      ],
-      "name": "alibabacloud-ecs-ops",
-      "source": "./plugins/alibabacloud-ecs-ops",
-      "version": "0.0.13"
-    },
-    {
-      "category": "cloud",
-      "description": "Alibaba Cloud OPC (one-person company) package selection and provisioning for solo developers, with an itemized monthly cost confirmation before any charge.",
-      "keywords": [
-        "alibabacloud",
-        "aliyun",
-        "opc"
-      ],
-      "name": "alibabacloud-opc",
-      "source": "./plugins/alibabacloud-opc",
-      "version": "0.0.2"
-    },
-    {
-      "category": "cloud",
-      "description": "Alibaba Cloud domain operations plugin providing DomainCLI-backed domain discovery, commerce, asset control, ICP filing, and Wanxiaozhi website workflows with confirmation and verification safeguards.",
-      "keywords": [
-        "alibabacloud",
-        "aliyun",
-        "domain",
-        "icp",
-        "website",
-        "domaincli"
-      ],
-      "name": "alibabacloud-domain",
-      "source": "./plugins/alibabacloud-domain",
-      "version": "0.0.1"
-    }
-  ]
+  "plugins" : [ {
+    "category" : "cloud",
+    "description" : "Core Alibaba Cloud plugin for OpenAPI SDK code generation through a constrained MCP server.",
+    "keywords" : [ "alibabacloud", "aliyun" ],
+    "name" : "alibabacloud-core",
+    "source" : "./plugins/alibabacloud-core",
+    "version" : "1.0.41"
+  }, {
+    "category" : "cloud",
+    "description" : "Alibaba Cloud AI Ops Plugin - Infrastructure operations workflow with intelligent planning, validation, and execution powered by MCP tooling.",
+    "keywords" : [ "alibabacloud", "aliyun", "cloud", "infrastructure", "terraform", "iac", "ops", "devops" ],
+    "name" : "alibabacloud-spec-ops",
+    "source" : "./plugins/alibabacloud-spec-ops",
+    "version" : "0.1.12"
+  }, {
+    "category" : "cloud",
+    "description" : "Alibaba Cloud ECS 全生命周期运维管理插件，覆盖实例管理、诊断排障、磁盘快照、安全组网络及场景化运维，集成操作前成本评估能力",
+    "keywords" : [ "alibabacloud", "aliyun", "ecs", "ops" ],
+    "name" : "alibabacloud-ecs-ops",
+    "source" : "./plugins/alibabacloud-ecs-ops",
+    "version" : "0.0.13"
+  }, {
+    "category" : "cloud",
+    "description" : "Alibaba Cloud OPC (one-person company) package selection and provisioning for solo developers, with an itemized monthly cost confirmation before any charge.",
+    "keywords" : [ "alibabacloud", "aliyun", "opc" ],
+    "name" : "alibabacloud-opc",
+    "source" : "./plugins/alibabacloud-opc",
+    "version" : "0.0.2"
+  }, {
+    "category" : "cloud",
+    "description" : "Alibaba Cloud domain operations plugin providing DomainCLI-backed domain discovery, commerce, asset control, ICP filing, and Wanxiaozhi website workflows with confirmation and verification safeguards.",
+    "keywords" : [ "alibabacloud", "aliyun", "domain", "icp", "website", "domaincli" ],
+    "name" : "alibabacloud-domain",
+    "source" : "./plugins/alibabacloud-domain",
+    "version" : "0.0.1"
+  }, {
+    "category" : "cloud",
+    "description" : "Alibaba Cloud Device Mate: an AI-native agent for industrial device O&M and operations, managing device assets 24/7 with fault diagnosis, IoT device anomaly detection and platform health checks, time-series anomaly detection and batch evaluation, time-series forecasting and backtesting, electricity-price forecast and device onboarding. Ready to use, extensible with custom skills, via the Alibaba Cloud OpenAPI MCP.",
+    "keywords" : [ "alibabacloud", "aliyun", "device-mate", "industrial" ],
+    "name" : "alibabacloud-device-mate",
+    "source" : "./plugins/alibabacloud-device-mate",
+    "version" : "1.0.7"
+  } ]
 }

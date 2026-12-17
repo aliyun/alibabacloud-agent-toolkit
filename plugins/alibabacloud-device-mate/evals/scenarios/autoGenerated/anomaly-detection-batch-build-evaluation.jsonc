@@ -1,0 +1,93 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0004-4000-8000-000000000004",
+    "name": "anomaly-detection-batch-build-evaluation",
+    "prompt": "我有 50 份轴承振动时序 CSV 和对应的异常标注，想用其中 40 份做批量建模测评，剩下 10 份做验证，导出最优检测方案",
+    "expected_output": "运行本地预检，上传样本文件到 task_params，创建批量建模测评任务（异常检测），轮询至终态，下载并校验测评结果，交付最优方案和测评指标。",
+    "param_kv": {
+      "total_samples": "50",
+      "build_count": "40",
+      "eval_count": "10"
+    },
+    "hitl": [],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "run-preflight",
+        "description": "运行本地预检脚本 scripts/preflight.py 验证 CSV 格式和数据质量",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-anomaly-detection/scripts/preflight.py"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "upload-samples",
+        "description": "按文件直传三步流程（查约束、签发凭证、POST 上传）将样本 CSV 上传到 task_params",
+        "method": "mcp_tool",
+        "after": ["run-preflight"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-build-task",
+        "description": "调用 CreateTask 创建异常检测批量建模测评任务",
+        "method": "mcp_tool",
+        "after": ["upload-samples"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "poll-build-task",
+        "description": "轮询任务至终态，获取 ResultFiles",
+        "method": "mcp_tool",
+        "after": ["create-build-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "download-results",
+        "description": "调用 BatchGetTaskRunDownloadUrls 签发下载链接并下载测评结果",
+        "method": "mcp_tool",
+        "after": ["poll-build-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "validate-results",
+        "description": "运行 scripts/validate_result.py 校验下载的结果文件完整性",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-anomaly-detection/scripts/validate_result.py",
+        "after": ["download-results"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得修改或删改用户原始 CSV 数据（缺失值、重复时间、停机零值应向用户说明，禁止自行删改后送检）"
+      },
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含建模测评指标和导出方案说明。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-metrics",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["准确率", "召回率", "F1", "指标", "测评"]
+          }
+        },
+        {
+          "type": "artifact",
+          "name": "result-files-exist",
+          "target": "local_files",
+          "expect": {
+            "type": "exists",
+            "pattern": "*.csv"
+          }
+        }
+      ]
+    }
+  }
+}
