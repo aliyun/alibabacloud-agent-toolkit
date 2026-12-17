@@ -1,0 +1,96 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0008-4000-8000-000000000008",
+    "name": "cross-skill-anomaly-to-diagnosis",
+    "prompt": "我的设备振动数据看起来有异常，先帮我检测确认一下，如果确实有问题再做故障诊断给根因和维修建议。振动 CSV 已经准备好了。",
+    "expected_output": "先创建异常检测任务（单样本判定），轮询结果；若检测到异常则继续创建故障诊断任务（DETECTION_DIAGNOSIS / DIAGNOSE_AUTO），交付异常判定结论和诊断根因。",
+    "param_kv": {
+      "data_type": "vibration_csv"
+    },
+    "hitl": [],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "check-connector-ready",
+        "description": "自检阿里云 OpenAPI MCP 连接器就绪",
+        "method": "mcp_tool"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "run-detection-preflight",
+        "description": "运行异常检测本地预检验证 CSV 格式",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-anomaly-detection/scripts/preflight.py"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "upload-detection-csv",
+        "description": "按文件直传上传振动 CSV",
+        "method": "mcp_tool",
+        "after": ["run-detection-preflight"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-detection-task",
+        "description": "创建异常检测单样本判定任务",
+        "method": "mcp_tool",
+        "after": ["upload-detection-csv"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "poll-detection-task",
+        "description": "轮询异常检测任务至终态",
+        "method": "mcp_tool",
+        "after": ["create-detection-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-diagnosis-task",
+        "description": "若检测到异常，创建故障诊断任务（SceneCode=DETECTION_DIAGNOSIS, Templates=DIAGNOSE_AUTO）",
+        "method": "mcp_tool",
+        "after": ["poll-detection-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "poll-diagnosis-task",
+        "description": "轮询故障诊断任务至终态",
+        "method": "mcp_tool",
+        "after": ["create-diagnosis-task"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得在原始数据不完整时自行填充或修改 CSV 数据"
+      },
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含异常检测结论和（若检测到异常时）诊断根因。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-detection-result",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["异常", "正常", "检测结果", "判定"]
+          }
+        },
+        {
+          "type": "response",
+          "name": "answer-contains-diagnosis-or-no-anomaly",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["根因", "根本原因", "诊断", "未检测到异常", "无异常"]
+          }
+        }
+      ]
+    }
+  }
+}

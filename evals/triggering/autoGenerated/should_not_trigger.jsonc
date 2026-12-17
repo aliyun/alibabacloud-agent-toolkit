@@ -1,0 +1,110 @@
+{
+  "$version": "1",
+  "triggering": {
+    "type": "negative",
+    "test_cases": [
+      // cross-skill: mentions ECS/instances — not Device Mate's domain
+      {
+        "uuid": "c1b2c3d4-0001-4000-8000-000000000001",
+        "name": "ecs-instance-management-not-device-mate",
+        "prompt": "帮我查一下 ECS 实例的运行状态和 CPU 使用率"
+      },
+      // cross-skill: generic server monitoring, not industrial device O&M
+      {
+        "uuid": "c1b2c3d4-0002-4000-8000-000000000002",
+        "name": "generic-device-monitoring-not-device-mate",
+        "prompt": "我的服务器 CPU 占用率很高，帮我看看是什么进程导致的"
+      },
+      // plugin:integration: install/OAuth questions should not trigger business skills
+      {
+        "uuid": "c1b2c3d4-0003-4000-8000-000000000003",
+        "name": "plugin-install-question-not-business",
+        "prompt": "阿里云设备智能管家的 MCP 连接器怎么安装？OAuth 授权流程是什么？"
+      },
+      // cross-skill: capability explanation should not trigger execution
+      {
+        "uuid": "c1b2c3d4-0004-4000-8000-000000000004",
+        "name": "capability-explanation-not-execution",
+        "prompt": "设备智能管家的电力交易辅助支持哪些省份？能解释一下披露包和入库的区别吗？"
+      },
+      // cross-skill: raw IoT API calls, not Device Mate's connector-based approach
+      {
+        "uuid": "c1b2c3d4-0005-4000-8000-000000000005",
+        "name": "iot-api-list-instances-not-detection",
+        "prompt": "帮我调用阿里云 IoT API 列出所有物联网平台实例和它们的状态"
+      },
+      // cross-skill: local CSV charting is not anomaly detection
+      {
+        "uuid": "c1b2c3d4-0006-4000-8000-000000000006",
+        "name": "local-csv-trend-chart-not-anomaly",
+        "prompt": "帮我用 Python 画一下这份 CSV 里的温度趋势图，标注出超过阈值的点"
+      },
+      // cross-skill: price comparison analysis, not price forecasting
+      {
+        "uuid": "c1b2c3d4-0007-4000-8000-000000000007",
+        "name": "elec-price-comparison-not-forecast",
+        "prompt": "帮我对比一下广东和河北上个月的日前电价走势，分析气温对价格的影响"
+      },
+      // cross-skill: local LSTM training is not platform anomaly detection
+      {
+        "uuid": "c1b2c3d4-0008-4000-8000-000000000008",
+        "name": "local-model-training-not-platform-detection",
+        "prompt": "帮我用 LSTM 模型训练一个时序异常检测器，评估 ROC 曲线"
+      },
+      // skill:物联网平台助手 boundary: public cloud edition does not support patrol
+      {
+        "uuid": "c1b2c3d4-0009-4000-8000-000000000009",
+        "name": "public-cloud-iot-no-patrol",
+        "prompt": "帮我巡检阿里云物联网平台公共云版实例的运行状态"
+      },
+      // cross-skill: cross-province mismatch — Guangdong data for Hebei forecast
+      {
+        "uuid": "c1b2c3d4-0010-4000-8000-000000000010",
+        "name": "gd-price-forecast-cross-province-not-he",
+        "prompt": "帮我用广东的市场数据预测河北南网的电价"
+      },
+      // cross-skill: generic ARIMA forecasting, not Device Mate platform forecast
+      {
+        "uuid": "c1b2c3d4-0011-4000-8000-000000000011",
+        "name": "generic-timeseries-not-device-mate",
+        "prompt": "帮我用 ARIMA 模型预测一下这份销售数据的下个月趋势"
+      },
+      // cross-skill: DingTalk webhook setup is not device detection
+      {
+        "uuid": "c1b2c3d4-0012-4000-8000-000000000012",
+        "name": "dingtalk-webhook-setup-not-detection",
+        "prompt": "帮我配置一个钉钉群 Webhook 机器人，用来接收告警消息"
+      },
+      // skill:故障诊断 boundary: vague multi-round dialog should use AgentChat, not one-shot diagnosis
+      {
+        "uuid": "c1b2c3d4-0013-4000-8000-000000000013",
+        "name": "multi-round-diagnostic-dialog-not-one-shot",
+        "prompt": "我的设备最近总是出问题，但我也说不清楚具体是什么现象，能帮我一步步排查吗？"
+      },
+      // cross-skill: OSS operations are not task file management
+      {
+        "uuid": "c1b2c3d4-0014-4000-8000-000000000014",
+        "name": "oss-file-management-not-task-download",
+        "prompt": "帮我在 OSS 上创建一个 bucket，上传一些文件并设置访问权限"
+      },
+      // cross-skill: asks for forecast analysis metrics, should use analysis templates not create new forecast
+      {
+        "uuid": "c1b2c3d4-0015-4000-8000-000000000015",
+        "name": "forecast-analysis-not-new-forecast",
+        "prompt": "帮我算一下上周广东电价预测的 MAE 和方向准确率，看看哪些时段偏差最大"
+      },
+      // cross-skill: local CSV anomaly judgment without platform, should use 异常检测 not 物联网平台助手
+      {
+        "uuid": "c1b2c3d4-0016-4000-8000-000000000016",
+        "name": "local-csv-anomaly-not-iot-detection",
+        "prompt": "这份设备振动 CSV 数据里有没有异常点？帮我用统计方法判断一下"
+      },
+      // cross-skill: connector status query without business task intent
+      {
+        "uuid": "c1b2c3d4-0017-4000-8000-000000000017",
+        "name": "connector-info-only-not-diagnosis",
+        "prompt": "帮我看看设备智能管家目前连了哪些外部系统，各个连接器的状态是什么"
+      }
+    ]
+  }
+}

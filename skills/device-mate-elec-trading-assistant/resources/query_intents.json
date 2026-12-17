@@ -1,0 +1,254 @@
+{
+  "metrics": {
+    "system-load": {
+      "aliases": ["统调负荷", "统调电力负荷", "全省负荷", "系统负荷", "负荷"],
+      "label": "统调负荷", "unit": "MW", "minutes": 15,
+      "series": [["da_system_load_forecast", "预测", "forecast"], ["da_system_load_actual", "实际", "actual"]]
+    },
+    "user-load": {
+      "aliases": ["用户负荷", "用户用电量", "用电量"],
+      "label": "用户负荷", "unit": "MWh", "minutes": 60,
+      "series": [["user_consumption_predicted", "预测", "forecast"], ["user_loads", "实际", "actual"]]
+    },
+    "wind": {
+      "aliases": ["风电出力", "风电功率", "风电"],
+      "label": "风电出力", "unit": "MW", "minutes": 15,
+      "series": [["system_wind_forecast", "预测", "forecast"], ["system_wind_actual", "实际", "actual"]]
+    },
+    "solar": {
+      "aliases": ["光伏实际出力", "光伏出力", "光伏功率", "太阳能出力", "光伏"],
+      "label": "光伏出力", "unit": "MW", "minutes": 15,
+      "series": [["system_solar_forecast", "预测", "forecast"], ["system_solar_actual", "实际", "actual"]]
+    },
+    "a-class": {
+      "aliases": ["A类电源", "A类机组"],
+      "label": "A 类电源出力", "unit": "MW", "minutes": 15,
+      "series": [["da_a_class_power_forecast", "预测", "forecast"], ["grid_operation_a_class_power", "实际", "actual"]]
+    },
+    "b-class": {
+      "aliases": ["B类电源", "B类机组"],
+      "label": "B 类电源出力", "unit": "MW", "minutes": 15,
+      "series": [["da_b_class_power_forecast", "预测", "forecast"], ["grid_operation_b_class_power", "实际", "actual"]]
+    },
+    "local-generation": {
+      "aliases": ["地方电源", "地方机组"],
+      "label": "地方电源出力", "unit": "MW", "minutes": 15,
+      "series": [["da_local_generation_forecast", "预测", "forecast"], ["grid_operation_local_generation", "实际", "actual"]]
+    },
+    "actual-prices": {
+      "aliases": ["日前和实时实际价格", "实际日前和实时价格", "日前、实时实际电价", "日前价和实时价", "实际价格", "实际电价"],
+      "label": "日前与实时实际价格", "unit": "元/MWh", "minutes": 60, "transform": "hourly_prices",
+      "series": [["da_uniform_price", "日前实际"], ["rt_uniform_price", "实时实际"]]
+    },
+    "predicted-prices": {
+      "aliases": ["日前和实时预测价格", "日前和实时价格预测", "预测的日前和实时价格", "预测价格", "预测电价", "电价预测结果"],
+      "label": "日前与实时预测价格", "unit": "元/MWh", "minutes": 60,
+      "series": [["dayahead_corrected", "日前预测"], ["realtime_corrected", "实时预测"]]
+    },
+    "dayahead-price-forecast": {
+      "aliases": ["日前价格预测", "日前电价预测", "日前预测价", "日前预测价格", "日前预测电价"],
+      "label": "日前预测价格", "unit": "元/MWh", "minutes": 60,
+      "series": [["dayahead_corrected", "日前预测"]]
+    },
+    "realtime-price-forecast": {
+      "aliases": ["实时价格预测", "实时电价预测", "实时预测价", "实时预测价格", "实时预测电价"],
+      "label": "实时预测价格", "unit": "元/MWh", "minutes": 60,
+      "series": [["realtime_corrected", "实时预测"]]
+    },
+    "actual-spread": {
+      "aliases": ["真实价差", "实际价差", "小时价差", "真实实时日前价差", "实际实时日前价差"],
+      "label": "真实价差", "unit": "元/MWh", "minutes": 60, "transform": "actual_spread",
+      "series": [["actual_spread", "实际价差"]]
+    },
+    "spread-direction": {
+      "aliases": ["独立价差方向", "价差方向预测", "预测价差方向", "正价差概率", "价差方向"],
+      "label": "独立正价差概率", "unit": "概率", "minutes": 60, "heatmap": true,
+      "series": [["spread_predicted", "正价差概率"]]
+    }
+  },
+  "fields": {
+    "da_uniform_price": [["日前实际价", "实际日前价", "实际日前电价", "日前实际电价", "日前出清价"], "日前实际价格", "元/MWh", 60, "hourly_prices"],
+    "rt_uniform_price": [["实时实际价", "实际实时价", "实际实时电价", "实时实际电价", "实时出清价"], "实时实际价格", "元/MWh", 60, "hourly_prices"],
+    "dayahead_predicted": [["日前原始预测", "原始日前预测价"], "日前原始预测", "元/MWh", 60],
+    "realtime_predicted": [["实时原始预测", "原始实时预测价"], "实时原始预测", "元/MWh", 60],
+    "dayahead_corrected": [["日前修正价"], "日前修正价", "元/MWh", 60],
+    "realtime_corrected": [["实时修正价"], "实时修正价", "元/MWh", 60],
+    "price_spread": [["库内实际价差", "表中实际价差"], "表中实际价差", "元/MWh", 60],
+    "spread_predicted": [[], "独立正价差概率", "概率", 60],
+    "spread_direction_label": [["独立方向标签"], "独立方向标签", "0/1", 60],
+    "da_system_load_forecast": [[], "统调负荷预测", "MW", 15],
+    "da_system_load_actual": [[], "统调负荷实际", "MW", 15],
+    "grid_operation_system_load": [["电网运行统调负荷"], "电网运行统调负荷", "MW", 15],
+    "system_wind_forecast": [[], "风电预测", "MW", 15],
+    "system_wind_actual": [[], "风电实际", "MW", 15],
+    "system_solar_forecast": [[], "光伏预测", "MW", 15],
+    "system_solar_actual": [[], "光伏实际", "MW", 15],
+    "user_consumption_predicted": [[], "用户用电量预测", "MWh", 60],
+    "user_loads": [[], "用户用电量实际", "MWh", 60],
+    "reserve_positive": [["日前正备用", "正备用", "正向备用"], "日前正备用", "MW", 15],
+    "reserve_negative": [["日前负备用", "负备用", "负向备用"], "日前负备用", "MW", 15],
+    "reserve_primary_frequency": [["一次调频备用", "一次调频"], "一次调频备用", "MW", 15],
+    "rt_reserve_positive": [["实时正备用"], "实时正备用", "MW", 15],
+    "rt_reserve_negative": [["实时负备用"], "实时负备用", "MW", 15],
+    "maintenance_capacity": [["检修总容量", "检修容量"], "检修总容量", "MW", 15],
+    "da_clear_volume": [["日前出清电量"], "日前出清电量", "MWh", 60],
+    "rt_volume": [["实时出清电量"], "实时出清电量", "MWh", 60],
+    "declaration_ratio": [["申报系数", "人工申报调整系数"], "人工申报调整系数", "倍率", 60],
+    "gen_rt_power": [["发电侧实时总出力", "机组实时总出力"], "发电侧实时总出力", "MW", 15],
+    "tie_line_da": [["日前粤港联络线计划"], "日前粤港联络线计划", "MW", 15],
+    "rt_tie_line": [["实时西电东送通道总加"], "实时西电东送通道总加", "MW", 15],
+    "grid_operation_west_east_power": [["西电东送运行实际"], "西电东送运行实际", "MW", 15],
+    "grid_operation_gd_hk_tie_line": [["粤港联络线运行实际"], "粤港联络线运行实际", "MW", 15],
+    "da_a_class_power_forecast": [[], "A 类电源预测", "MW", 15],
+    "grid_operation_a_class_power": [[], "A 类电源实际", "MW", 15],
+    "da_b_class_power_forecast": [[], "B 类电源预测", "MW", 15],
+    "grid_operation_b_class_power": [[], "B 类电源实际", "MW", 15],
+    "da_local_generation_forecast": [[], "地方电源预测", "MW", 15],
+    "grid_operation_local_generation": [[], "地方电源实际", "MW", 15],
+    "spot_market_renewable_total_power_forecast_mw": [["现货新能源总出力预测"], "现货新能源总出力预测", "MW", 15],
+    "renewable_total_power_actual_mw": [["新能源总出力实际"], "新能源总出力实际", "MW", 15],
+    "provincial_dispatch_solar_power_forecast_mw": [["统调光伏出力预测"], "统调光伏出力预测", "MW", 15],
+    "must_run_unit_capacity_forecast_mw": [["必开机组容量"], "必开机组容量预测", "MW", 15],
+    "must_stop_unit_capacity_forecast_mw": [["必停机组容量"], "必停机组容量预测", "MW", 15],
+    "congestion_forecast_record_count": [["阻塞预测行数"], "阻塞预测行数", "条", 15]
+  },
+  "strategy_aliases": ["推荐报量", "报量策略", "三档报量", "保守档", "均衡档", "激进档", "报量"],
+  "weather_aliases": ["天气", "气温", "温度", "降水", "降雨"],
+  "weather_locations": {
+    "广州": [23.1291, 113.2644],
+    "深圳": [22.5431, 114.0579],
+    "佛山": [23.0218, 113.1214],
+    "东莞": [23.0207, 113.7518],
+    "珠海": [22.2707, 113.5767],
+    "惠州": [23.1123, 114.4150],
+    "清远": [23.6820, 113.0560],
+    "韶关": [24.8104, 113.5972],
+    "汕头": [23.3535, 116.6822],
+    "湛江": [21.2707, 110.3594],
+    "石家庄": [38.0428, 114.5149],
+    "保定": [38.8739, 115.4648],
+    "沧州": [38.3045, 116.8388],
+    "衡水": [37.7353, 115.6659],
+    "邢台": [37.0706, 114.5048],
+    "邯郸": [36.6256, 114.4907],
+    "定州": [38.5162, 114.9902],
+    "辛集": [37.9408, 115.2174]
+  },
+  "provinces": {
+    "he": {
+      "name": "河北",
+      "label": "河北南网",
+      "template_market": "PRICE_MARKET_QUERY_HE",
+      "strategy_supported": false,
+      "clock_convention": "interval_end",
+      "default_weather_location": "石家庄",
+      "weather_locations": ["石家庄", "保定", "沧州", "衡水", "邢台", "邯郸", "定州", "辛集"],
+      "metrics": {
+        "system-load": {
+          "aliases": ["统调负荷", "电网负荷", "全省负荷", "系统负荷", "负荷"],
+          "label": "电网负荷", "unit": "MW", "minutes": 15,
+          "series": [["load_d1", "预测", "forecast"], ["load_d", "实际", "actual"]]
+        },
+        "renewable": {
+          "aliases": ["新能源出力", "新能源功率", "风光出力", "新能源"],
+          "label": "新能源出力", "unit": "MW", "minutes": 15,
+          "series": [["renewable_d1", "预测", "forecast"], ["renewable_d", "实际", "actual"]]
+        },
+        "tie-line": {
+          "aliases": ["联络线外受电", "外受电", "联络线计划", "联络线"],
+          "label": "外受电/联络线", "unit": "MW", "minutes": 15,
+          "series": [["tie_line_d1", "计划", "forecast"], ["tie_line_d", "实际", "actual"]]
+        },
+        "hydro-pumped": {
+          "aliases": ["抽水蓄能", "抽蓄出力", "抽蓄"],
+          "label": "抽水蓄能", "unit": "MW", "minutes": 15,
+          "series": [["hydro_pumped_d1", "计划", "forecast"], ["hydro_pumped_d", "实际", "actual"]]
+        },
+        "non-market": {
+          "aliases": ["非市场化出力", "非市场化电源", "非市场化"],
+          "label": "非市场化出力", "unit": "MW", "minutes": 15,
+          "series": [["non_market_d1", "预测", "forecast"], ["non_market_d", "实际", "actual"]]
+        },
+        "bidding-space": {
+          "aliases": ["市场竞价空间", "竞价空间"],
+          "label": "竞价空间", "unit": "MW", "minutes": 15,
+          "series": [["bidding_space_d1", "预测", "forecast"], ["bidding_space_d", "实际", "actual"]]
+        },
+        "reserve": {
+          "aliases": ["备用与调频", "日前备用", "备用需求", "正负备用"],
+          "label": "日前备用与调频需求", "unit": "MW", "minutes": 15,
+          "series": [["positive_reserve_d1", "正备用"], ["negative_reserve_d1", "负备用"], ["fm_demand_d1", "调频需求"]]
+        },
+        "overhaul": {
+          "aliases": ["检修总容量", "日前检修容量", "检修容量", "机组检修"],
+          "label": "日前检修容量", "unit": "MW", "minutes": 15,
+          "series": [["overhaul_d1", "日前检修"]]
+        },
+        "demand-supply-ratio": {
+          "aliases": ["供需比率", "供需比"],
+          "label": "供需比", "unit": "无量纲", "minutes": 15,
+          "series": [["demand_supply_ratio", "供需比"]]
+        },
+        "actual-prices": {
+          "aliases": ["日前和实时实际价格", "实际日前和实时价格", "日前、实时实际电价", "日前价和实时价", "实际价格", "实际电价"],
+          "label": "日前与实时实际价格", "unit": "元/MWh", "minutes": 60, "transform": "hourly_prices",
+          "series": [["da_price", "日前实际"], ["rt_price", "实时实际"]]
+        },
+        "predicted-prices": {
+          "aliases": ["日前和实时预测价格", "日前和实时价格预测", "预测的日前和实时价格", "预测价格", "预测电价", "电价预测结果"],
+          "label": "日前与实时预测价格", "unit": "元/MWh", "minutes": 60,
+          "series": [["dayahead_corrected", "日前预测"], ["realtime_corrected", "实时预测"]]
+        },
+        "dayahead-price-forecast": {
+          "aliases": ["日前价格预测", "日前电价预测", "日前预测价", "日前预测价格", "日前预测电价"],
+          "label": "日前预测价格", "unit": "元/MWh", "minutes": 60,
+          "series": [["dayahead_corrected", "日前预测"]]
+        },
+        "realtime-price-forecast": {
+          "aliases": ["实时价格预测", "实时电价预测", "实时预测价", "实时预测价格", "实时预测电价"],
+          "label": "实时预测价格", "unit": "元/MWh", "minutes": 60,
+          "series": [["realtime_corrected", "实时预测"]]
+        },
+        "actual-spread": {
+          "aliases": ["真实价差", "实际价差", "小时价差", "真实实时日前价差", "实际实时日前价差"],
+          "label": "真实价差", "unit": "元/MWh", "minutes": 60, "transform": "actual_spread",
+          "series": [["actual_spread", "实际价差"]]
+        },
+        "spread-direction": {
+          "aliases": ["独立价差方向", "价差方向预测", "预测价差方向", "正价差概率", "价差方向"],
+          "label": "独立正价差概率", "unit": "概率", "minutes": 60, "heatmap": true,
+          "series": [["spread_predicted", "正价差概率"]]
+        }
+      },
+      "fields": {
+        "da_price": [["日前实际价", "实际日前价", "实际日前电价", "日前实际电价", "日前出清价"], "日前实际价格", "元/MWh", 60, "hourly_prices"],
+        "rt_price": [["实时实际价", "实际实时价", "实际实时电价", "实时实际电价", "实时出清价"], "实时实际价格", "元/MWh", 60, "hourly_prices"],
+        "dayahead_predicted": [["日前原始预测", "原始日前预测价"], "日前原始预测", "元/MWh", 60],
+        "realtime_predicted": [["实时原始预测", "原始实时预测价"], "实时原始预测", "元/MWh", 60],
+        "dayahead_corrected": [["日前修正价"], "日前修正价", "元/MWh", 60],
+        "realtime_corrected": [["实时修正价"], "实时修正价", "元/MWh", 60],
+        "spread_predicted": [[], "独立正价差概率", "概率", 60],
+        "spread_direction_label": [["独立方向标签"], "独立方向标签", "0/1", 60],
+        "load_d1": [["日前负荷预测"], "日前负荷预测", "MW", 15],
+        "load_d": [["当日实际负荷"], "当日实际负荷", "MW", 15],
+        "renewable_d1": [["日前新能源预测"], "日前新能源预测", "MW", 15],
+        "renewable_d2": [["D-2新能源预测"], "D-2 新能源预测", "MW", 15],
+        "renewable_d3": [["D-3新能源预测"], "D-3 新能源预测", "MW", 15],
+        "renewable_d": [["当日新能源实际"], "当日新能源实际", "MW", 15],
+        "tie_line_d1": [["日前联络线计划"], "日前联络线计划", "MW", 15],
+        "tie_line_d": [["当日联络线实际"], "当日联络线实际", "MW", 15],
+        "positive_reserve_d1": [["日前正备用", "正备用", "正向备用"], "日前正备用", "MW", 15],
+        "negative_reserve_d1": [["日前负备用", "负备用", "负向备用"], "日前负备用", "MW", 15],
+        "fm_demand_d1": [["日前调频需求", "调频需求", "一次调频"], "日前调频需求", "MW", 15],
+        "hydro_pumped_d1": [["日前抽蓄计划"], "日前抽蓄计划", "MW", 15],
+        "hydro_pumped_d": [["当日抽蓄实际"], "当日抽蓄实际", "MW", 15],
+        "overhaul_d1": [["日前检修容量"], "日前检修容量", "MW", 15],
+        "non_market_d1": [["日前非市场化出力预测"], "日前非市场化出力预测", "MW", 15],
+        "non_market_d": [["当日非市场化出力实际"], "当日非市场化出力实际", "MW", 15],
+        "bidding_space_d1": [["日前竞价空间预测"], "日前竞价空间预测", "MW", 15],
+        "bidding_space_d": [["当日竞价空间实际"], "当日竞价空间实际", "MW", 15],
+        "demand_supply_ratio": [[], "供需比", "无量纲", 15]
+      }
+    }
+  }
+}

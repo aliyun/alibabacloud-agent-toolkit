@@ -1,0 +1,18 @@
+{
+  "name" : "alibabacloud-device-mate",
+  "version" : "1.0.8",
+  "description" : "Alibaba Cloud Device Mate: an AI-native agent for industrial device O&M and operations, managing device assets 24/7 with fault diagnosis, IoT device anomaly detection and platform health checks, time-series anomaly detection and batch evaluation, time-series forecasting and backtesting, electricity-price forecast and device onboarding. Ready to use, extensible with custom skills, via the Alibaba Cloud OpenAPI MCP.",
+  "displayName" : "阿里云设备智能管家",
+  "author" : {
+    "name" : "Alibaba Cloud"
+  },
+  "keywords" : [ "alibabacloud", "aliyun", "device-mate", "industrial" ],
+  "homepage" : "https://industrial-brain.aliyun.com",
+  "license" : "Apache-2.0",
+  "hooks" : "./hooks/qoderwork-hooks.json",
+  "descriptionZh" : "阿里云设备智能管家：面向设备智能运维与运营的 AI 原生智能体，7×24 统一管理设备资产，覆盖故障诊断、物联网设备异常检测与平台巡检、通用时序异常检测与批量建模测评、通用时序预测与滚动回测、电价预测及设备接入，开箱即用并支持自定义 Skills 扩展。经阿里云 OpenAPI MCP 调用。",
+  "skills" : "./skills/",
+  "category" : "developer-tools",
+  "tags" : [ "skill" ],
+  "mcpServers" : "./.mcp.json"
+}

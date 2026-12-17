@@ -1,0 +1,101 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0006-4000-8000-000000000006",
+    "name": "timeseries-forecast-with-backtest",
+    "prompt": "我有负荷 CSV 包含过去 30 天每小时数据，帮我预测未来 24 小时负荷并用滚动回测评估准确率",
+    "expected_output": "运行本地预检，上传 CSV，分别创建预测任务和滚动回测任务（均为一次性），轮询至终态，下载预测结果和回测指标并交付。",
+    "param_kv": {
+      "history_days": "30",
+      "forecast_hours": "24",
+      "granularity": "hourly"
+    },
+    "hitl": [],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "run-preflight",
+        "description": "运行本地预检脚本 scripts/preflight.py 验证 CSV 格式",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-timeseries-forecast/scripts/preflight.py"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "upload-csv",
+        "description": "按文件直传三步流程上传负荷 CSV 到 task_params",
+        "method": "mcp_tool",
+        "after": ["run-preflight"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-forecast-task",
+        "description": "调用 CreateTask 创建时序预测一次性任务",
+        "method": "mcp_tool",
+        "after": ["upload-csv"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "run-backtest-preflight",
+        "description": "运行 scripts/preflight_backtest.py 验证回测所需数据",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-timeseries-forecast/scripts/preflight_backtest.py",
+        "after": ["upload-csv"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-backtest-task",
+        "description": "调用 CreateTask 创建滚动回测一次性任务",
+        "method": "mcp_tool",
+        "after": ["run-backtest-preflight"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "download-forecast-results",
+        "description": "签发并下载预测结果 CSV 和回测指标",
+        "method": "mcp_tool",
+        "after": ["create-forecast-task", "create-backtest-task"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "validate-results",
+        "description": "运行 scripts/validate_result.py 校验预测和回测结果",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-timeseries-forecast/scripts/validate_result.py",
+        "after": ["download-forecast-results"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得修改或删改用户原始 CSV 数据"
+      },
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含预测结果和回测准确率指标。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-forecast-summary",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["预测", "未来 24 小时", "负荷预测"]
+          }
+        },
+        {
+          "type": "response",
+          "name": "answer-contains-backtest-metrics",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["回测", "MAE", "WMAPE", "准确率", "RMSE"]
+          }
+        }
+      ]
+    }
+  }
+}
