@@ -1,0 +1,99 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0009-4000-8000-000000000009",
+    "name": "elec-trading-gd-market-query-chart",
+    "prompt": "帮我查一下最近一周广东的日前电价和统调负荷数据，画成对比趋势图，再算一下 12 月 1 日到 12 月 7 日的预测指标",
+    "expected_output": "通过 plan_market_query.py 规划查数任务，逐项创建查数任务并交付结果，用 render_query_chart.py 生成对比趋势图，再用预测分析模板计算区间指标（MAE、WMAPE、方向准确率）。",
+    "param_kv": {
+      "province": "广东",
+      "query_period": "最近一周",
+      "analysis_start": "12月1日",
+      "analysis_end": "12月7日"
+    },
+    "hitl": [],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "check-connector-ready",
+        "description": "自检阿里云 OpenAPI MCP 连接器就绪",
+        "method": "mcp_tool"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "plan-market-query",
+        "description": "运行 scripts/plan_market_query.py 规划广东市场查数任务项",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-elec-trading-assistant/scripts/plan_market_query.py",
+        "after": ["check-connector-ready"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "execute-market-query-tasks",
+        "description": "按 plan 输出逐项创建查数任务（SceneCode=ELECTRICITY_PRICE_FORECAST），轮询至终态并收集结果",
+        "method": "mcp_tool",
+        "after": ["plan-market-query"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "deliver-query-results",
+        "description": "运行 scripts/deliver_market_query.py 交付查数结果",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-elec-trading-assistant/scripts/deliver_market_query.py",
+        "after": ["execute-market-query-tasks"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "render-comparison-chart",
+        "description": "运行 scripts/render_query_chart.py 生成日前电价与统调负荷对比趋势图",
+        "method": "skill_script",
+        "script_path": "skills/device-mate-elec-trading-assistant/scripts/render_query_chart.py",
+        "after": ["deliver-query-results"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "create-analysis-task",
+        "description": "调用 CreateTask 创建预测分析任务，计算 12 月 1 日到 7 日的 MAE、WMAPE、方向准确率等指标",
+        "method": "mcp_tool",
+        "after": ["deliver-query-results"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得在用户未提供市场数据时自行发起广东公共价格预测任务（查数不触发价格推理）"
+      },
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      },
+      {
+        "type": "text",
+        "description": "不得跨省混用模板（广东查数不能用河北模板）"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含查数结果摘要、趋势图和预测指标。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-price-data",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["日前电价", "日前价", "统调负荷", "价格"]
+          }
+        },
+        {
+          "type": "response",
+          "name": "answer-contains-chart-or-metrics",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["趋势图", "对比图", "MAE", "WMAPE", "方向准确率", "指标"]
+          }
+        }
+      ]
+    }
+  }
+}

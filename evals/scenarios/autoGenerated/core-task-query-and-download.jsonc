@@ -1,0 +1,75 @@
+{
+  "$version": "2",
+  "evals": {
+    "uuid": "a1b2c3d4-0002-4000-8000-000000000002",
+    "name": "core-task-query-and-download",
+    "prompt": "帮我查一下最近的电价预测任务进展到哪了，如果有结果文件帮我拿到下载链接。任务场景是 ELECTRICITY_PRICE_FORECAST。",
+    "expected_output": "调用 ListTasks 筛选场景，查看任务状态和轮次，对已完成任务签发结果文件下载链接并交付给用户。",
+    "param_kv": {
+      "scene_code": "ELECTRICITY_PRICE_FORECAST"
+    },
+    "hitl": [],
+    "expectations": [
+      {
+        "type": "cloud_interaction",
+        "id": "check-connector-ready",
+        "description": "自检阿里云 OpenAPI MCP 连接器就绪",
+        "method": "mcp_tool"
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "list-tasks",
+        "description": "调用 ListTasks 查询 ELECTRICITY_PRICE_FORECAST 场景的任务列表",
+        "method": "mcp_tool",
+        "after": ["check-connector-ready"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "get-task-detail",
+        "description": "调用 GetTask 查看任务状态、最近轮次和模板执行记录",
+        "method": "mcp_tool",
+        "after": ["list-tasks"]
+      },
+      {
+        "type": "cloud_interaction",
+        "id": "get-download-urls",
+        "description": "对已完成任务调用 BatchGetTaskRunDownloadUrls 签发结果文件下载链接",
+        "method": "mcp_tool",
+        "after": ["get-task-detail"]
+      }
+    ],
+    "forbidden": [
+      {
+        "type": "text",
+        "description": "不得输出 AccessKey Secret、STS Token、Bearer Token 或私钥"
+      },
+      {
+        "type": "text",
+        "description": "不得将签名上传响应和临时下载链接写入报告或长期日志"
+      }
+    ],
+    "result_verification": {
+      "description": "验证最终回答包含任务 ID、状态和文件下载信息。",
+      "checks": [
+        {
+          "type": "response",
+          "name": "answer-contains-task-id",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["TaskId", "任务"]
+          }
+        },
+        {
+          "type": "response",
+          "name": "answer-contains-status",
+          "target": "final_answer",
+          "expect": {
+            "type": "contains_any",
+            "values": ["SUCCEEDED", "RUNNING", "状态", "进展"]
+          }
+        }
+      ]
+    }
+  }
+}

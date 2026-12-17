@@ -1,0 +1,108 @@
+{
+  "$version": "1",
+  "triggering": {
+    "type": "positive",
+    "test_cases": [
+      {
+        "uuid": "b1b2c3d4-0001-4000-8000-000000000001",
+        "name": "plugin-level-invocation",
+        "prompt": "使用阿里云设备智能管家帮我查一下最近的电价预测任务状态"
+      },
+      {
+        "uuid": "b1b2c3d4-0002-4000-8000-000000000002",
+        "name": "core-conversation-fallback",
+        "prompt": "问一下设备智能管家支不支持设备生命周期管理"
+      },
+      {
+        "uuid": "b1b2c3d4-0003-4000-8000-000000000003",
+        "name": "core-task-history-query",
+        "prompt": "查一下我上个月创建的所有任务的进展和结果文件"
+      },
+      {
+        "uuid": "b1b2c3d4-0004-4000-8000-000000000004",
+        "name": "fault-diagnosis-pump-vibration",
+        "prompt": "1 号水泵出现异常振动和噪音，帮我诊断故障原因"
+      },
+      {
+        "uuid": "b1b2c3d4-0005-4000-8000-000000000005",
+        "name": "iot-dedicated-instance-device-detection",
+        "prompt": "检查阿里云物联网平台专属版上海生产实例的在线设备，找出温度上报异常的设备"
+      },
+      {
+        "uuid": "b1b2c3d4-0006-4000-8000-000000000006",
+        "name": "iot-platform-health-check",
+        "prompt": "每天 9 点巡检阿里云物联网平台专属版华东实例，巡检完成后把结论发到运维钉钉群"
+      },
+      {
+        "uuid": "b1b2c3d4-0007-4000-8000-000000000007",
+        "name": "elec-trading-gd-price-query",
+        "prompt": "查一下明天广东的日前和实时电价预测"
+      },
+      {
+        "uuid": "b1b2c3d4-0008-4000-8000-000000000008",
+        "name": "elec-trading-gd-bidding",
+        "prompt": "我有广东用户负荷历史，帮我预测负荷并生成三档报量"
+      },
+      {
+        "uuid": "b1b2c3d4-0009-4000-8000-000000000009",
+        "name": "elec-trading-he-forecast-reuse",
+        "prompt": "河北南网的历史已入库，帮我对 12 月 20 日重跑一次预测"
+      },
+      {
+        "uuid": "b1b2c3d4-0010-4000-8000-000000000010",
+        "name": "elec-trading-market-query-chart",
+        "prompt": "查一下昨天广东实际日前价和统调负荷，画成对比图"
+      },
+      {
+        "uuid": "b1b2c3d4-0011-4000-8000-000000000011",
+        "name": "elec-trading-forecast-analysis",
+        "prompt": "算一下 11 月 1 日到 11 月 10 日的预测指标和报量模拟收益"
+      },
+      {
+        "uuid": "b1b2c3d4-0012-4000-8000-000000000012",
+        "name": "timeseries-forecast-load-csv",
+        "prompt": "根据这份负荷 CSV 预测未来 24 小时的数值"
+      },
+      {
+        "uuid": "b1b2c3d4-0013-4000-8000-000000000013",
+        "name": "timeseries-backtest-evaluation",
+        "prompt": "用包含真实值的时间线做滚动回测，评估预测准确率"
+      },
+      {
+        "uuid": "b1b2c3d4-0014-4000-8000-000000000014",
+        "name": "anomaly-detection-single-sample",
+        "prompt": "判断这段轴承振动 CSV 是否出现异常"
+      },
+      {
+        "uuid": "b1b2c3d4-0015-4000-8000-000000000015",
+        "name": "anomaly-detection-batch-modeling",
+        "prompt": "用带标签的历史样本做批量建模测评，导出最优检测方案"
+      },
+      {
+        "uuid": "b1b2c3d4-0016-4000-8000-000000000016",
+        "name": "fault-diagnosis-english",
+        "prompt": "The compressor exhaust temperature has been abnormally high for the past 2 hours, diagnose the root cause"
+      },
+      {
+        "uuid": "b1b2c3d4-0017-4000-8000-000000000017",
+        "name": "elec-trading-gx-price-forecast",
+        "prompt": "我有广西市场数据 CSV，帮我预测明天的电价"
+      },
+      {
+        "uuid": "b1b2c3d4-0018-4000-8000-000000000018",
+        "name": "subscription-quota-check",
+        "prompt": "帮我查一下我的订阅额度和剩余配额"
+      },
+      {
+        "uuid": "b1b2c3d4-0019-4000-8000-000000000019",
+        "name": "connector-management-query",
+        "prompt": "帮我查一下有哪些可用的外部系统连接器，测试一下物联网平台那个连接器的连通性"
+      },
+      {
+        "uuid": "b1b2c3d4-0020-4000-8000-000000000020",
+        "name": "elec-trading-he-market-query",
+        "prompt": "查一下河北南网最近三天的日前电价和实际功率曲线，跟天气对比看看趋势"
+      }
+    ]
+  }
+}

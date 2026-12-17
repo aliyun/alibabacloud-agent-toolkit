@@ -1,0 +1,9 @@
+{
+  "user": {
+    "credentials_source": "platform_account",
+    "note": "First iteration uses platform account for credentials"
+  },
+  "model": {
+    "name": "qwen3.5plus-thinking"
+  }
+}

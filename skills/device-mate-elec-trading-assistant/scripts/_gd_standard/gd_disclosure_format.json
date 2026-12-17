@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "header_scan_rows": 10,
+  "file_roles": {
+    "dayahead_price": {
+      "contains": [
+        "日前"
+      ],
+      "aliases": [
+        "节点电价查询",
+        "节点电价信息",
+        "出清结果-节点详情"
+      ],
+      "field": "da_uniform_price",
+      "label": "日前全省电价"
+    },
+    "realtime_price": {
+      "contains": [
+        "实时"
+      ],
+      "aliases": [
+        "节点电价查询",
+        "节点电价信息",
+        "出清结果-节点详情"
+      ],
+      "field": "rt_uniform_price",
+      "label": "实时全省电价"
+    },
+    "forecast": {
+      "contains": [],
+      "aliases": [
+        "信息披露查询预测信息",
+        "信息披露预测信息"
+      ],
+      "label": "统调负荷预测"
+    },
+    "actual": {
+      "contains": [],
+      "aliases": [
+        "信息披露查询实际信息",
+        "信息披露实际信息"
+      ],
+      "label": "统调负荷实际"
+    },
+    "clear_volume": {
+      "contains": [],
+      "aliases": [
+        "现货分时分类型出清电量"
+      ]
+    },
+    "user_load": {
+      "contains": [],
+      "aliases": [
+        "售电公司分时电量",
+        "分时电量"
+      ]
+    }
+  },
+  "price_table": {
+    "sheet_hint": "全省",
+    "node_headers": [
+      "节点名称",
+      "节点"
+    ],
+    "metric_headers": [
+      "数据项",
+      "指标名称",
+      "通道名称"
+    ],
+    "scope_labels": [
+      "全省"
+    ],
+    "price_labels": [
+      "电价(元/MWh)"
+    ]
+  },
+  "load_table": {
+    "sheet_prefixes": {
+      "forecast": [
+        "负荷预测信息",
+        "统调负荷预测信息"
+      ],
+      "actual": [
+        "负荷实际信息",
+        "统调负荷实际信息"
+      ]
+    },
+    "compatible_sheet_prefixes": [
+      "负荷预测信息",
+      "地方电预测信息",
+      "负荷实际信息",
+      "地方电实际信息"
+    ],
+    "metric_headers": [
+      "通道名称",
+      "指标名称",
+      "数据项"
+    ],
+    "compact_metric_header": "时刻",
+    "load_labels": [
+      "统调负荷(MW)"
+    ],
+    "sheet_aliases": {
+      "负荷预测信息": [
+        "统调负荷预测信息"
+      ],
+      "负荷实际信息": [
+        "统调负荷实际信息"
+      ],
+      "地方电预测信息": [
+        "地方电出力预测信息"
+      ],
+      "地方电实际信息": [
+        "地方电出力实际信息"
+      ]
+    },
+    "item_sheets": [
+      "备用预测信息",
+      "备用实际信息",
+      "现货新能源总出力",
+      "统调新能源出力信息",
+      "机组出力情况"
+    ],
+    "scalar_sheets": {
+      "机组检修容量预测信息": [
+        "总容量（MW）"
+      ],
+      "必开必停容量预测信息": [
+        "必开机组容量(MW)",
+        "必停机组容量(MW)"
+      ]
+    }
+  }
+}
