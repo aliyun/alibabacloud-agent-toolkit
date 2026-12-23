@@ -3,6 +3,9 @@
   "name": "alibabacloud-domain",
   "version": "0.0.1",
   "description": "Alibaba Cloud domain operations plugin providing DomainCLI-backed domain discovery, commerce, asset control, ICP filing, and Wanxiaozhi website workflows with confirmation and verification safeguards.",
+  "homepage": "https://www.alibabacloud.com/en/domain",
+  "privacyPolicyUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+  "termsOfServiceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,

@@ -3,6 +3,9 @@
   "name": "alibabacloud-spec-ops",
   "version": "0.1.12",
   "description": "Alibaba Cloud AI Ops Plugin - Infrastructure operations workflow with intelligent planning, validation, and execution powered by MCP tooling.",
+  "homepage": "https://www.alibabacloud.com/",
+  "privacyPolicyUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+  "termsOfServiceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
